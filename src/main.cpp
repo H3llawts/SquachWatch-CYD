@@ -4179,7 +4179,7 @@ static void runTab5ScreenCheck(bool fromSettings) {
 static bool s_bootIntro = false;
 static bool s_introDirect = false;      // borrowing the frame and pushing straight out
 static uint32_t s_bootDrawn = 0;
-#if defined(TAB5) || defined(CROWPANEL7) || defined(FREENOVE_S3_35) || defined(WIO_TRACKER_L2_PRO)
+#if defined(TAB5) || defined(CROWPANEL7) || defined(FREENOVE_S3_35) || defined(WIO_TRACKER_L2_PRO) || defined(CORES3)
 #define INTRO_FRAME_ONLY 1   // the panel is not on TFT_eSPI's bus: into the frame, or not at all
 #endif
 // PSRAM scratch for drawing into the frame: two strips and the bake. Not on
