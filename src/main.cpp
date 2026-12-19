@@ -2729,12 +2729,21 @@ static TouchPoint stickPoll() {
     }
     if (keys.hot) s_cardHot = keys.hot;
 #endif
-#if SQW_TRACKBALL && !defined(SQW_STEPPING_STONE)
+#if SQW_TOUCH_CURSOR && !defined(SQW_STEPPING_STONE)
     // NEWSROOM: the ball is the TV's own buttons. With the remote down, a
     // press brings it up (and only that: the press that opened it is not also
     // a press on its first key) and a roll right skips to the next segment;
     // nothing is drawn over the picture. With it up, its keys are the stops.
     if (state == AppState::SIGNAL) {
+#if defined(CORES3)
+        // CardKB sends single keystrokes, so Esc replaces the long touch to exit.
+        if (keys.back) {
+            Settings::signalActive(false);
+            s_stickHome = true;
+            lastTouch = now;
+            return tp;
+        }
+#endif
         static bool swallow = false;
         if (swallow) {
             if (keys.press || keys.select) { s_stickKey1Was = keys.press; return tp; }
